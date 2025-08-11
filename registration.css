@@ -1,0 +1,285 @@
+@charset "UTF-8";
+/* Background with a beautiful image and overlay */
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 17px;
+  letter-spacing: 0.01em;
+  background: linear-gradient(rgba(34, 49, 63, 0.7), rgba(34, 49, 63, 0.7)),
+    url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1500&q=80') no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Glassmorphism effect for the form */
+#register {
+  background: linear-gradient(135deg, #6A9C89 60%, #48A6A7 100%);
+  overflow-y: auto;
+  max-height: 70vh;
+  box-shadow: 0 8px 32px 0 rgba(33, 147, 176, 0.18), 0 2px 8px 0 rgba(0,0,0,0.06);
+  border-radius: 32px;
+  border: 2.5px solid #e3eaf3;
+  padding: 28px 12px 18px 12px;
+  max-width: 340px;
+  width: 100%;
+  margin: 60px auto;
+  position: relative;
+  z-index: 2;
+  animation: slideIn 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100vw) scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Animated side shapes */
+#register .side-shape {
+  position: absolute;
+  left: -40px;
+  width: 120px;
+  height: 120px;
+  background: linear-gradient(135deg, #6dd5ed 0%, #2193b0 100%);
+  opacity: 0.18;
+  border-radius: 50%;
+  filter: blur(18px);
+  animation: floatDown 5.5s ease-in-out infinite alternate;
+  z-index: 0;
+  top: 10%;
+  pointer-events: none;
+}
+
+#register .side-shape.right {
+  left: auto;
+  right: -40px;
+  top: 60%;
+  background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%);
+  animation: floatUp 6.5s ease-in-out infinite alternate;
+}
+
+@keyframes floatDown {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(60px); }
+}
+@keyframes floatUp {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-60px); }
+}
+
+/* Center and beautify the form content */
+#register .content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Legend: add food emoji, more padding, bolder, shadow */
+legend {
+  font-size: 1.3rem;
+  font-weight: 500;
+  font-family: 'Segoe UI', 'Poppins', Arial, sans-serif;
+  background: linear-gradient(90deg, #1a2980 0%, #26d0ce 100%);
+  color: #fff;
+  padding: 12px 0 12px 0;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px 0 rgba(33,147,176,0.13);
+  margin-bottom: 24px;
+  letter-spacing: 1.3px;
+  text-align: center;
+  width: 100%;
+  display: block;
+  text-shadow: 0 2px 8px rgba(33,147,176,0.18);
+  z-index: 1;
+  position: relative;
+}
+
+/* Add food emoji to legend using ::before */
+legend::before {
+  content: "🍔 ";
+  font-size: 2.1rem;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+/* Labels: larger, friendlier, left-aligned */
+label {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: #2d3a4a;
+  margin-bottom: 4px;
+  display: inline-block;
+  letter-spacing: 0.02em;
+  z-index: 1;
+  position: relative;
+  text-align: left;
+}
+
+/* Inputs: larger, more padding, subtle shadow, smooth hover */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"] {
+  font-size: 1rem;
+  padding: 11px 12px;
+  border-radius: 8px;
+  margin: 0;
+  background: #f7fafc;
+  border: 1.5px solid #b2e0ee;
+  color: #222b45;
+  box-shadow: 0 1px 6px rgba(33,147,176,0.04);
+  transition: border 0.2s, box-shadow 0.2s, background 0.2s;
+  z-index: 1;
+  position: relative;
+  width: 100%;
+  outline: none;
+}
+input:focus, input:hover {
+  border: 1.5px solid #1a2980;
+  box-shadow: 0 0 0 2px #26d0ce33;
+  background: #e3f6fc;
+}
+
+/* Buttons: larger, more rounded, bolder, inviting hover */
+#button[type="submit"], #button[type="reset"] {
+  font-size: 1rem;
+  padding: 11px 0;
+  width: 110px;
+  border-radius: 9px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  margin-top: 6px;
+  margin-bottom: 6px;
+  box-shadow: 0 2px 8px rgba(33,147,176,0.10);
+}
+#button[type="submit"] {
+  background: linear-gradient(90deg, #1a2980 0%, #26d0ce 100%);
+  color: #fff;
+  border: none;
+  margin-right: 10px;
+  transition: background 0.3s, transform 0.2s;
+}
+#button[type="submit"]:hover {
+  background: linear-gradient(90deg, #26d0ce 0%, #1a2980 100%);
+  transform: translateY(-2px) scale(1.06);
+}
+#button[type="reset"] {
+  background: #fff;
+  color: #1a2980;
+  border: 1.5px solid #1a2980;
+  transition: background 0.3s, color 0.3s, transform 0.2s;
+}
+#button[type="reset"]:hover {
+  background: #1a2980;
+  color: #fff;
+  transform: translateY(-2px) scale(1.06);
+}
+
+/* Table: more spacing, left-aligned labels, center content */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 5px;
+  z-index: 1;
+  position: relative;
+}
+td {
+  padding: 1px 0;
+  vertical-align: middle;
+}
+tr td:first-child {
+  text-align: left;
+  width: 38%;
+}
+tr td:last-child {
+  text-align: center;
+  width: 62%;
+}
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+select {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  #register {
+    padding: 8px 1px;
+    max-width: 98vw;
+  }
+  legend {
+    font-size: 1.1rem;
+    padding: 7px 0;
+  }
+  label, input {
+    font-size: 0.93rem;
+  }
+} 
+
+ .login-link {
+      text-align: center;
+      margin-top: 20px;
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    .login-link a {
+      color: #ff7700;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+
+select {
+  font-size: 1rem;
+  padding: 11px 12px;
+  border-radius: 8px;
+  background: #f7fafc;
+  border: 1.5px solid #b2e0ee;
+  color: #222b45;
+  box-shadow: 0 1px 6px rgba(33,147,176,0.04);
+  transition: border 0.2s, box-shadow 0.2s, background 0.2s;
+  width: 100%;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+select:focus, select:hover {
+  border: 1.5px solid #1a2980;
+  box-shadow: 0 0 0 2px #26d0ce33;
+  background: #e3f6fc;
+}
+
+fieldset {
+  border: 2px solid #1a2980;
+  border-radius: 18px;
+  padding: 18px 12px 12px 12px;
+  margin-bottom: 18px;
+  background: rgba(255,255,255,0.13);
+  box-shadow: 0 2px 8px rgba(33,147,176,0.08);
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  box-sizing: border-box;
+}
